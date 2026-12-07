@@ -1,15 +1,16 @@
 # NeurIPS 2026 Oral/Spotlight & ICLR 2027 高分论文精选
 
-从 **NeurIPS 2026 Oral / Spotlight** 和 **ICLR 2027 平均分 ≥ 3.66（1–4 分制，如 4/4/3）** 的论文中，按个人研究兴趣（后训练、OPD/OPSD、GRPO、Agent、最优传输、效率）筛选出的 106 篇论文，每篇附一句话中文总结。
+从 **NeurIPS 2026 Oral / Spotlight** 和 **ICLR 2027 平均分 ≥ 3.66（1–4 分制，如 4/4/3）** 的论文中，按个人研究兴趣（后训练、OPD/OPSD、GRPO、Agent、写作与开放式任务、最优传输、效率）筛选出的 124 篇论文，每篇附一句话中文总结。
 
+- 例外：「写作 / 开放式任务的奖励信号」一节为专题补充，另收录 NeurIPS 2026 Poster 与 ICLR 2027 均分 ≥ 3.0 的投稿，来源列标明了会议与分数。
 - 评分与 Oral/Spotlight 信息来自 [Paper Copilot](https://github.com/papercopilot/paperlists) 与 neurips.cc，统计时间 2026-12。
 - 一句话总结由 AI 根据摘要生成，可能有偏差，请以原文为准。
 - `papers.csv` / `papers.xlsx` 为同内容的表格版本。
 
 ## 目录
 
-- [后训练相关（22 篇）](#后训练相关)
-  - RL 后训练（RLVR / GRPO）（10 篇）
+- [后训练相关（21 篇）](#后训练相关)
+  - RL 后训练（RLVR / GRPO）（9 篇）
   - On-policy 蒸馏（OPD / OPSD）与蒸馏（8 篇）
   - 微调、知识编辑、模型合并与能力迁移（4 篇）
 - [agent 相关（31 篇）](#agent相关)
@@ -20,6 +21,11 @@
   - 面向智能体的推理系统（2 篇）
 - [OT 相关（6 篇）](#ot相关)
   - 最优传输 / Wasserstein 距离（6 篇）
+- [写作 / 开放式任务的奖励信号（19 篇）](#写作开放式任务的奖励信号)
+  - NeurIPS 2026：开放式生成的奖励、自博弈与多样性（7 篇）
+  - ICLR 2027 投稿（均分 ≥ 3.0）：rubric-RL 的 reward hacking 与奖励失效（6 篇）
+  - ICLR 2027 投稿（均分 ≥ 3.0）：长篇小说写作（2 篇）
+  - ICLR 2027 投稿（均分 ≥ 3.0）：rubric × on-policy 自蒸馏（OPSD）（4 篇）
 - [efficiency 相关（17 篇）](#efficiency相关)
   - 量化、剪枝与压缩（9 篇）
   - 投机解码与并行生成（4 篇）
@@ -32,9 +38,9 @@
   - 博弈与逆强化学习（1 篇）
 
 <a id="后训练相关"></a>
-## 后训练相关（22 篇）
+## 后训练相关（21 篇）
 
-### RL 后训练（RLVR / GRPO）（10 篇）
+### RL 后训练（RLVR / GRPO）（9 篇）
 
 | 论文 | 一句话总结 | 来源 |
 |---|---|---|
@@ -47,7 +53,6 @@
 | [Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models](https://openreview.net/forum?id=96v36aMNTx) | 针对通用推理模型RL训练中跨领域响应长度和验证延迟差异大导致基础设施复杂、训练缓慢的问题，提出按领域顺序进行的级联RL（Cascade RL），训练出同时支持instruct与thinking模式的Nemotron-Cascade。 | NeurIPS 2026 Oral |
 | [Self-Distilled RLVR](https://openreview.net/forum?id=TAt6jrbMb8) | 针对on-policy自蒸馏中仅依赖特权教师信号导致信息泄露和长期训练不稳的问题，提出RLSD，将自蒸馏与RLVR结合，找准自蒸馏的适用位置。 | NeurIPS 2026 Spotlight |
 | [SpinningRL: Boosting RLVR Efficiency with Theoretical Reward Gain Modeling and Adaptive UCB Sampling](https://openreview.net/forum?id=3bWLsX86q3) | 针对RLVR训练中均匀采样浪费计算、GRPO零优势问题以及现有调度器只优化梯度幅度的问题，提出以KL约束下潜在奖励增益为指标的非平稳bandit采样框架SpinningRL，以更少rollout达到相同性能。 | ICLR 2027 avg 3.67 (4 4 3) |
-| [G-Zero: Self-Play for Open-Ended Generation from Zero Data](https://openreview.net/forum?id=USnGWfYVux) | 针对自进化LLM在开放式任务中依赖LLM评判导致瓶颈与奖励作弊的问题，提出无验证器的G-Zero，以Hint-δ内在奖励用GRPO训练出题者、用DPO训练生成者协同进化。 | NeurIPS 2026 Spotlight |
 
 ### On-policy 蒸馏（OPD / OPSD）与蒸馏（8 篇）
 
@@ -143,6 +148,48 @@
 | [Contrastive Beckmann Maps Improve One-step Generation](https://openreview.net/forum?id=KgTCtyntyy) | 针对 Beckmann Transport Models 一步生成质量落后、无法直接使用 CFG 的问题，提出 Contrastive Beckmann Maps，利用概率流对目标分布线性的性质，在训练中减去指向错配图像-标签对的流以实现引导。 | ICLR 2027 avg 3.67 (4 4 3) |
 | [Minimal Travel Sampling for Metric Path Discrete Flow Models](https://openreview.net/forum?id=fY0in3HE1E) | 针对度量路径离散流模型快速采样研究不足的问题，提出免训练的 travel-optimal 采样器，将最小总迁移代价的概率通量转化为最优传输并用 row-Sinkhorn 求解，在少 NFE 下提升生成质量。 | ICLR 2027 avg 4.00 (4 4 4) |
 | [Binding Multiple Modalities via Multimodal Wasserstein Barycenter](https://openreview.net/forum?id=swVrjlNX4Q) | 针对多模态学习依赖单一锚定模态导致表征不均衡的问题，提出BaryBind，将模态传输至多模态Wasserstein重心并以重心单纯形体积实现全局对齐。 | NeurIPS 2026 Oral |
+
+<a id="写作开放式任务的奖励信号"></a>
+## 写作 / 开放式任务的奖励信号（19 篇）
+
+### NeurIPS 2026：开放式生成的奖励、自博弈与多样性（7 篇）
+
+| 论文 | 一句话总结 | 来源 |
+|---|---|---|
+| [G-Zero: Self-Play for Open-Ended Generation from Zero Data](https://openreview.net/forum?id=USnGWfYVux) | 针对自进化LLM在开放式任务中依赖LLM评判导致瓶颈与奖励作弊的问题，提出无验证器的G-Zero，以Hint-δ内在奖励用GRPO训练出题者、用DPO训练生成者协同进化。 | NeurIPS 2026 Spotlight |
+| [Predicting Human-Gain Curves under Local Proxy Optimization from Repeated Ratings](https://openreview.net/forum?id=ehnuc3RcGX) | 针对优化代理奖励时人类感知质量随优化强度先升后降、平均相关性无法预示的问题，提出PACE，把代理优化建模为KL正则指数倾斜，用少量重复人类评分估计增益曲线 A√d+Bd，在优化前预测何时开始过度优化。 | NeurIPS 2026 Spotlight |
+| [SCOPE: Self-Play via Co-Evolving Policies for Open-Ended Tasks](https://openreview.net/forum?id=zNtmWDi0vX) | 针对自博弈只适用于有规则可判答案的任务的问题，提出SCOPE，让出题者基于文档生成开放式任务、解题者多轮检索作答，并由冻结的初始模型根据源文档写任务专属rubric打分，实现无外部数据与前沿judge的开放式自博弈。 | NeurIPS 2026 Poster |
+| [Rethinking Rubric Generation for Improving LLM Judge and Reward Modeling for Open-ended Tasks](https://openreview.net/forum?id=HY04Lr2rBq) | 针对开放式任务rubric覆盖不全、维度混淆、偏好方向错误和标准高度相关导致judge不准、RL奖励次优的问题，提出RRD框架改进rubric生成，提升LLM judge准确率与rubric奖励的强化微调效果。 | NeurIPS 2026 Poster |
+| [Focal Reward: Balanced Reinforcement Learning under Rubric-Based Rewards](https://openreview.net/forum?id=hkAx0LeHmi) | 针对rubric奖励RL中各评分维度奖励极化不均、总分高但个别维度严重不足的问题，提出Focal Reward目标，自动平衡各rubric维度的训练。 | NeurIPS 2026 Poster |
+| [Jointly Reinforcing Diversity and Quality in Language Model Generations](https://openreview.net/forum?id=IiCFuWUwnG) | 针对后训练提升质量却压缩输出多样性、不利于创意写作与头脑风暴的问题，提出DARLING，用学习的语义划分函数度量多样性，在RL中联合优化回答质量与语义多样性。 | NeurIPS 2026 Poster |
+| [Long-Context Generation Is a Sampling Problem](https://openreview.net/forum?id=Gyng0YSjXM) | 针对长文生成远未到上下文上限就陷入重复循环的问题，在10个1B–120B模型、8K–64K长度上发现采样算法是主要因素，全分布感知采样器（P-less、Top-H、top-nσ）无需训练即显著改善长文质量。 | NeurIPS 2026 Poster |
+
+### ICLR 2027 投稿（均分 ≥ 3.0）：rubric-RL 的 reward hacking 与奖励失效（6 篇）
+
+| 论文 | 一句话总结 | 来源 |
+|---|---|---|
+| [Scoring Higher, Answering Worse: Mitigating Reward Hacking in Rubric-Based RL via Protocol-Level Rubrics](https://openreview.net/forum?id=hNBtS0z51X) | 针对rubric-RL中按条目加权求和的奖励会让各条标准相互补偿、模型靠堆砌无关建议刷分而漏掉关键决策的问题（临床问诊上分数更高、回答更差），提出协议级rubric来缓解reward hacking。 | ICLR 2027 avg 3.00 (3 3 3) |
+| [Eat Your Precision: Precision Objective Mitigates Reward Hacking in Rubric-based RL](https://openreview.net/forum?id=sMy13QhmQd) | 针对rubric奖励本质是覆盖率（召回）目标、导致RL后回答更冗长且含更多不必要或错误内容的问题，提出FORK奖励，同时优化召回与要求每段内容都必要且正确的精确率目标。 | ICLR 2027 avg 3.00 (3 3 3) |
+| [HarnessRL: Co-Evolving Policies with a Just-in-Time Training Harness for Open-Ended RL](https://openreview.net/forum?id=8d1C6Gf5cl) | 针对rubric-RL中随策略进化奖励变得不可区分（分数集中）或虚假（高分不代表更好）的问题，提出HarnessRL，在训练中即时调整训练题目、探索方式与评估方式，使训练配置与策略共同进化。 | ICLR 2027 avg 3.33 (3 3 4) |
+| [Not Just Saturation: Event-Structured Rewards for Open-Ended Post-Training](https://openreview.net/forum?id=E3zB17tCkW) | 针对开放式后训练后期同题回答的judge分数集中在窄区间、有限judge难以可靠排序相近回答而引入噪声优势的问题，提出事件结构化奖励，利用细粒度rubric诊断构造更可靠的相对奖励。 | ICLR 2027 avg 3.00 (3 3 3) |
+| [MatrixReward: Reward from Rubric Matrix for Open-Ended Generation](https://openreview.net/forum?id=xzKxcPL8v4) | 针对开放式生成逐点rubric打分信息有限、多rubric合并为单一分数会掩盖差异的问题，提出MatrixReward，对同题多个回答在每条rubric下两两比较构成胜率矩阵，并据列分布与列间相关性计算奖励。 | ICLR 2027 avg 3.00 (3 3 3) |
+| [BREW: Progress-Aware Token Weighting for Open-Ended Writing](https://openreview.net/forum?id=Jg894Na7fa) | 针对开放式写作SFT只学单一参考答案、持续拟合导致过度贴合该写法（single-reference overcommitment）的问题，提出BREW，按学习进度动态给token加权，在目标已可预测后降低其权重。 | ICLR 2027 avg 3.00 (2 3 4) |
+
+### ICLR 2027 投稿（均分 ≥ 3.0）：长篇小说写作（2 篇）
+
+| 论文 | 一句话总结 | 来源 |
+|---|---|---|
+| [Scaling Long-Form Story Generation via Narrative State Tracking](https://openreview.net/forum?id=zA2u9H241Q) | 针对故事生成难以扩展到整部长篇小说、叙事一致性随长度下降的问题，提出免训练的NstAgent，让LLM跟踪人物、既往事件与后续需求等结构化叙事状态，以维持长篇一致性。 | ICLR 2027 avg 3.00 (2 3 3 4) |
+| [Shared Worlds, Private Minds: Structured Memory for Long-Form Writing as World Creation](https://openreview.net/forum?id=J99AInECr2) | 针对长篇小说写作智能体需要显式记忆以保持新事件与既有设定一致的问题，提出NarraWorld，把记忆构建视为世界创建，从共享证据图派生世界事实、角色信念、未完线索与假设分支四种视图。 | ICLR 2027 avg 3.00 (3 3 3) |
+
+### ICLR 2027 投稿（均分 ≥ 3.0）：rubric × on-policy 自蒸馏（OPSD）（4 篇）
+
+| 论文 | 一句话总结 | 来源 |
+|---|---|---|
+| [CoPE: Co-Evolving Policy and Experience via Context Distillation for Open-Ended Generation](https://openreview.net/forum?id=M752QnEbXC) | 针对rubric-RL的标量奖励丢弃语言反馈信息、固定上下文随策略进步变得次优的问题，提出CoPE，以on-policy上下文蒸馏同时提升策略的任务表现与rubric生成能力，并用进化的rubric提取自适应经验。 | ICLR 2027 avg 3.00 (3 3 3) |
+| [Beyond Static Criteria: Model–Rubric Co-Evolution for Reinforcement Learning with Self-Distillation](https://openreview.net/forum?id=hVIN8o7qlY) | 针对on-policy自蒸馏（OPSD）依赖预定义、与具体rollout无关且固定不变的教师特权信息的问题，提出模型与rubric共同进化的框架，让教师上下文针对每条采样的具体错误自适应更新。 | ICLR 2027 avg 3.00 (3 3 3) |
+| [Rubric-Aware On-Policy Self-Distillation for LLM Personalization](https://openreview.net/forum?id=LUrQEH43d5) | 针对个性化生成中用户rubric仅被粗粒度利用（预测方面或压成单一奖励）的问题，提出rubric感知的on-policy自蒸馏，把用户rubric作为教师特权信息提供token级指导。 | ICLR 2027 avg 3.00 (3 3 3) |
+| [CoCA: Criterion-Aware Credit Assignment for Rubric-Based Reinforcement Learning](https://openreview.net/forum?id=BzSjz4MgZ3) | 针对rubric-RL把各条标准的反馈压成标量奖励并均匀分配token优势、以rubric为特权信息自蒸馏又可能奖励退化的问题，提出CoCA，按各条标准的满足情况做标准感知的token级信用分配。 | ICLR 2027 avg 3.33 (3 3 4) |
 
 <a id="efficiency相关"></a>
 ## efficiency 相关（17 篇）
